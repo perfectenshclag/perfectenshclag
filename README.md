@@ -62,17 +62,24 @@ flowchart TB
 <td width="50%" valign="top">
 
 #### 🎙️ Real-time AI receptionist
-Life-size talking avatar on a kiosk, answering from client documents.
+A life-size talking avatar on a kiosk that runs the front desk:
+
+- 👤 **Recognises** registered staff and pre-registered guests by face, and greets them by name
+- ✅ **Marks attendance** automatically for staff
+- 🪪 **Registers visitors** and logs guest details
+- 📅 **Books appointments** and schedules meetings
+- 📞 **Dials** the person a visitor asks for
+- 💬 **Answers questions** by voice from the client's documents
 
 <img src="https://img.shields.io/badge/response-~7s%20→%20~2s-2EA44F?style=flat-square"/>
 
-`MuseTalk` `WebRTC` `TURN` `FastAPI` `FAISS` `GPT-4o-mini`
+`MuseTalk` `Face recognition` `WebRTC` `TURN` `FastAPI` `FAISS` `GPT-4o-mini`
 
 </td>
 <td width="50%" valign="top">
 
 #### 📞 Vox Fabrix
-Multilingual voice agents with an AI agent builder, self-healing of failed calls, CRM, campaigns and WhatsApp automations.
+Multilingual voice agents with an AI agent builder, self-healing of failed calls, CRM, campaigns and WhatsApp automations. Built on the open-source Dograh engine.
 
 <img src="https://img.shields.io/badge/languages-Hindi%20·%20Tamil%20·%20English-6F42C1?style=flat-square"/>
 
@@ -105,15 +112,24 @@ Sales reps rehearse multi-meeting deals against AI buyers that stall, object and
 </table>
 
 <details>
-<summary><b>How the receptionist stays under ~2 s</b></summary>
+<summary><b>Receptionist architecture: how it stays under ~2 s</b></summary>
 <br/>
 
 ```mermaid
 flowchart LR
-  M[Mic] --> V[VAD] --> STT[Speech-to-text] --> R[RAG<br/>FAISS] --> L[LLM] --> TTS[TTS] --> A[Lip-sync<br/>avatar] --> W[WebRTC<br/>+ TURN] --> K[Kiosk]
+  CAM[Camera] --> FR[Face<br/>recognition] --> ID{Known?}
+  ID -->|staff| ATT[Mark attendance]
+  ID -->|guest| G[Greet by name<br/>+ log visit]
+  ID -->|new| REG[Register visitor]
+  M[Mic] --> V[VAD] --> STT[Speech-to-text] --> L[LLM agent]
+  L --> R[RAG<br/>FAISS]
+  L --> SCH[Schedule<br/>meeting]
+  L --> CALL[Dial host]
+  L --> TTS[TTS] --> A[Lip-sync<br/>avatar] --> W[WebRTC<br/>+ TURN] --> K[Kiosk]
+  G --> TTS
 ```
 
-Each stage streams into the next instead of waiting for it to finish.
+The voice path streams each stage into the next instead of waiting for it to finish.
 
 </details>
 
