@@ -79,7 +79,7 @@ A life-size talking avatar on a kiosk that runs the front desk:
 <td width="50%" valign="top">
 
 #### 📞 Vox Fabrix
-Multilingual voice agents with an AI agent builder, self-healing of failed calls, CRM, campaigns and WhatsApp automations. Built on the open-source Dograh engine.
+Multilingual voice agents with an AI agent builder, self-healing of failed calls, CRM, campaigns and WhatsApp automations. 
 
 <img src="https://img.shields.io/badge/languages-Hindi%20·%20Tamil%20·%20English-6F42C1?style=flat-square"/>
 
